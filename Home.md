@@ -1,12 +1,13 @@
-Welcome to the organization_dashboard_api wiki!
+# Welcome to the organization_dashboard_api wiki! #
 ## Organization API ##
 ----
 
 ### Organizaion Summary and Details ###
   Fetching Courses based on their Organization.
 * **URL**
+
   /api/organization/v1/summary/{<organization_name>}<_optional_>
-  
+
   /api/organization/v1/details/{<organization_name>}<_optional_>
 * **Method:**
   `GET`
@@ -267,21 +268,31 @@ Welcome to the organization_dashboard_api wiki!
         }
     ]
     ```
+
 * **Error Response:**
+
   * **Code:** 403 *FORBIDDEN*
+
      **Content:** 
+
     ```json
     { "detail": "Authentication credentials were not provided." }
     ```
+
   * **Code:** 404 *NOT FOUND*
+
     **Content:** 
+
     ```json
     { "detail": "Not Found" }
     ```
+
 * **Sample Call:**
+
   ```bash
    curl -H 'Accept:application/json; indent=4' <edx host>/api/organizations/v1/summary/ -u <username>:<password>
   curl -H 'Authorization: Bearer <Access Token>' <edx host>/api/organization/v1/details/
   ```
 * **Notes:**
+
   Last Update - 04/07/2017
