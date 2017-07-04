@@ -296,3 +296,214 @@
 * **Notes:**
 
   Last Update - 04/07/2017
+
+### Certificate ###
+  Fetching organization with all its courses and count of certificates.
+
+* **URL**
+
+  api/organizations/v1/certificate/
+
+  api/organizations/v1/certificate/{<organization_name>}/
+  
+* **Method:**
+  
+  `GET`
+  
+*  **URL Params**
+
+   **Optional:**
+ 
+   `{<organization_name>}`
+
+
+* **Success Response:**
+  
+  * **Code:** 200 *SUCCESS*
+  
+    **Content:** 
+    ```json
+    {
+            "organization": "IITB",
+            "courses": [
+                {
+                    "course_id": "course-v1:IITB+CSE005+2017",
+                    "course_name": "CSE005",
+                    "course_run": "2017",
+                    "course_organization": "IITB",
+                    "certificate_count": 0
+                },
+                {
+                    "course_id": "course-v1:IITB+CSE101+2017",
+                    "course_name": "CSE101",
+                    "course_run": "2017",
+                    "course_organization": "IITB",
+                    "certificate_count": 1
+                }
+            ]
+        }
+    ```
+    
+* **Error Response:**
+
+  * **Code:** 401 *UNAUTHORIZED*
+
+    **Content:** 
+    ```json
+    { "detail": "Authentication credentials were not provided." }
+    ```
+
+  * **Code:** 403 *FORBIDDEN*
+
+    **Content:** 
+    ```json
+    { "detail": "You do not have permission to perform this action." }
+    ```
+
+  * **Code:** 403 *FORBIDDEN*
+
+    **Content:** 
+    ```json
+    { "detail": "Authentication credentials were not provided." }
+    ```
+
+  * **Code:** 404 *NOT FOUND* 
+
+    **Content:** 
+    ```json
+    { "detail": "Not Found" }
+    ```
+    
+* **Sample Call:**
+  ```bash
+  http GET <edx host>api/organizations/v1/certificate/IITB/ 'Authorization:Bearer <Access Token>'
+
+  curl -H 'Accept:application/json; indent=4' <edx host>api/organizations/v1/certificate/IITB/ -u <username>:<password>
+  curl -H 'Authorization: Bearer <Access Token>' <edx host>api/organizations/v1/certificate/IITB/
+  ```
+
+* **Notes:**
+
+  Last Update - 04/07/2017
+
+### Grades ###
+  Fetching organization with all its courses and students.
+
+* **URL**
+
+  /api/organizations/v1/grade/
+
+  /api/organizations/v1/grade/{<organization_name>}
+ 
+* **Method:**
+  
+  `GET`
+  
+*  **URL Params**
+
+   **Optional:**
+ 
+   `{<organization_name>}`
+
+* **Success Response:**
+  
+  * **Code:** 200 *SUCCESS*
+  
+    **Content:** 
+    ```json
+     {
+            "organization": "IITB",
+            "courses": [
+                {
+                    "course_name": "CSE005",
+                    "course_organization": "IITB",
+                    "course_run": "2017",
+                    "students": [
+                        {
+                            "id": 6,
+                            "name": "admin",
+                            "email": "admin@example.com",
+                            "total_score": null,
+                            "grade": "",
+                            "is_active": 1,
+                            "last_login": "2017-07-04T17:34:23.718327"
+                        },
+                        {
+                            "id": 8,
+                            "name": "amol",
+                            "email": "amol@example.com",
+                            "total_score": null,
+                            "grade": "",
+                            "is_active": 1,
+                            "last_login": "2017-07-04T16:25:56.203004"
+                        }
+                    ]
+                },
+                {
+                    "course_name": "CSE101",
+                    "course_organization": "IITB",
+                    "course_run": "2017",
+                    "students": [
+                        {
+                            "id": 6,
+                            "name": "admin",
+                            "email": "admin@example.com",
+                            "total_score": "0.00",
+                            "grade": "Fail",
+                            "is_active": 1,
+                            "last_login": "2017-07-04T17:34:23.718327"
+                        },
+                        {
+                            "id": 8,
+                            "name": "amol",
+                            "email": "amol@example.com",
+                            "total_score": "1.00",
+                            "grade": "Pass",
+                            "is_active": 1,
+                            "last_login": "2017-07-04T16:25:56.203004"
+                        }
+                    ]
+                }
+            ]
+        }
+    ```
+    
+* **Error Response:**
+
+
+  * **Code:** 401 *UNAUTHORIZED*
+
+    **Content:** 
+    ```json
+    { "detail": "Authentication credentials were not provided." }
+    ```
+
+  * **Code:** 403 *FORBIDDEN*
+
+    **Content:** 
+    ```json
+    { "detail": "You do not have permission to perform this action." }
+    ```
+
+  * **Code:** 403 *FORBIDDEN*
+    **Content:** 
+    ```json
+    { "detail": "Authentication credentials were not provided." }
+    ```
+
+  * **Code:** 404 *NOT FOUND*
+    **Content:** 
+    ```json
+    { "detail": "Not Found" }
+    ```
+    
+* **Sample Call:**
+  ```bash
+  http GET <edx host>/api/organizations/v1/grade/IITB/ 'Authorization:Bearer <Access Token>'
+
+  curl -H 'Accept:application/json; indent=4' <edx host>/api/organizations/v1/grade/IITB/ -u <username>:<password>
+  curl -H 'Authorization: Bearer <Access Token>' <edx host>/api/organizations/v1/grade/IITB/
+  ```
+* **Notes:**
+
+  Last Update - 04/07/2017
